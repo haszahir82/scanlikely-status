@@ -1,31 +1,28 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
+owner: haszahir82
+repo: scanlikely-status
 
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
+  - name: Website
+    url: https://scanlikely.com/
+  - name: Admin dashboard and partner portal
+    url: https://app.scanlikely.com/
+  # Link checker: enable once the healthCheck function is deployed. It returns
+  # 503 if the database read or the threat check fails.
+  # - name: Link checker
+  #   url: https://us-central1-scanlikely-8b1d6.cloudfunctions.net/healthCheck
 
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
+  cname: status.scanlikely.com
+  logoUrl: https://scanlikely.com/images/logo-96.webp
+  favicon: https://scanlikely.com/favicon.ico
+  name: ScanLikely Status
+  introTitle: "ScanLikely service status"
+  introMessage: Our services are checked automatically every 5 minutes. The link checker status also covers the ScanLikely app, which uses it for every scan. If something is not working for you, email [support@scanlikely.com](mailto:support@scanlikely.com).
+  theme: light
   navbar:
     - title: Status
       href: /
-    - title: GitHub
-      href: https://github.com/$OWNER/$REPO
-
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
+    - title: ScanLikely
+      href: https://scanlikely.com/
+    - title: Contact support
+      href: mailto:support@scanlikely.com
