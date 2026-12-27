@@ -6,10 +6,10 @@ sites:
     url: https://scanlikely.com/
   - name: Admin dashboard and partner portal
     url: https://app.scanlikely.com/
-  # Link checker: enable once the healthCheck function is deployed. It returns
-  # 503 if the database read or the threat check fails.
-  # - name: Link checker
-  #   url: https://us-central1-scanlikely-8b1d6.cloudfunctions.net/healthCheck
+  # Link checker (also what the app uses for every scan): the healthCheck
+  # function returns 503 if the database read or the threat check fails.
+  - name: Link checker
+    url: https://us-central1-scanlikely-8b1d6.cloudfunctions.net/healthCheck
 
 status-website:
   cname: status.scanlikely.com
