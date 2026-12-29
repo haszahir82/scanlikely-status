@@ -17,7 +17,7 @@ status-website:
   favicon: https://scanlikely.com/favicon.ico
   name: ScanLikely Status
   introTitle: "ScanLikely service status"
-  introMessage: Our services are checked automatically every 5 minutes. The link checker status also covers the ScanLikely app, which uses it for every scan. If something is not working for you, email [support@scanlikely.com](mailto:support@scanlikely.com).
+  introMessage: Our services are checked automatically every 5 minutes. The link checker status also covers the ScanLikely app, which uses it for every scan. If something is not working for you, [contact us](https://scanlikely.com/about-us).
   theme: light
   navbar:
     - title: Status
@@ -25,4 +25,15 @@ status-website:
     - title: ScanLikely
       href: https://scanlikely.com/
     - title: Contact support
-      href: mailto:support@scanlikely.com
+      href: https://scanlikely.com/about-us
+  # Hide the GitHub subscribe link on incident pages and the access-token box on
+  # the rate-limit page: visitors should never be asked for a GitHub token.
+  css: >-
+    main a[href^="https://github.com/haszahir82/scanlikely-status/issues/"],
+    main form,
+    main a[href*="personal-access-token"] { display: none !important; }
+
+i18n:
+  footer: "&copy; 2026 ScanLikely. All rights reserved. [Privacy Policy](https://scanlikely.com/privacy-policy) | [Terms of Service](https://scanlikely.com/terms)"
+  rateLimitExceededErrorMeaning: "This page loads live status data, and there is a limit on how often one network can load it. That limit has been reached for now."
+  rateLimitExceededErrorFix: "Wait an hour, then reload this page. If you need help sooner, use the contact form at scanlikely.com/about-us."
