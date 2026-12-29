@@ -1,7 +1,7 @@
 url: https://us-central1-scanlikely-8b1d6.cloudfunctions.net/healthCheck
 status: up
 code: 200
-responseTime: 3886
-lastUpdated: 2026-12-28T02:43:15.196Z
+responseTime: 4902
+lastUpdated: 2026-12-29T03:35:35.602Z
 startTime: 2026-12-27T06:49:36.713Z
 generator: Upptime <https://github.com/upptime/upptime>
