@@ -4,17 +4,20 @@ repo: scanlikely-status
 sites:
   - name: Website
     url: https://scanlikely.com/
+    icon: https://status.scanlikely.com/logo-96.webp
   - name: Admin dashboard and partner portal
     url: https://app.scanlikely.com/
+    icon: https://status.scanlikely.com/logo-96.webp
   # Link checker (also what the app uses for every scan): the healthCheck
   # function returns 503 if the database read or the threat check fails.
   - name: Link checker
     url: https://us-central1-scanlikely-8b1d6.cloudfunctions.net/healthCheck
+    icon: https://status.scanlikely.com/logo-96.webp
 
 status-website:
   cname: status.scanlikely.com
-  logoUrl: https://scanlikely.com/images/logo-96.webp
-  favicon: https://scanlikely.com/favicon.ico
+  logoUrl: https://status.scanlikely.com/logo-96.webp
+  favicon: https://status.scanlikely.com/favicon.ico
   name: ScanLikely Status
   introTitle: "ScanLikely service status"
   introMessage: Our services are checked automatically every 5 minutes. The link checker status also covers the ScanLikely app, which uses it for every scan. If something is not working for you, [contact us](https://scanlikely.com/about-us#contact).
@@ -26,12 +29,106 @@ status-website:
       href: https://scanlikely.com/
     - title: Contact support
       href: https://scanlikely.com/about-us#contact
-  # Hide the GitHub subscribe link on incident pages and the access-token box on
-  # the rate-limit page: visitors should never be asked for a GitHub token.
-  css: >-
+  # Styles to match scanlikely.com (colors, type, cards, dark footer). Also hides
+  # the GitHub subscribe link and the access-token box: visitors are never asked
+  # for a GitHub token. Logo and favicon live in assets/ (the main site's hotlink
+  # protection blocks embedding its images here).
+  css: |
+    :root {
+      --body-background-color: #f8fafc;
+      --body-text-color: #334155;
+      --card-background-color: #ffffff;
+      --nav-background-color: rgba(255, 255, 255, 0.85);
+      --nav-border-bottom-color: #e2e8f0;
+      --nav-current-border-bottom-color: #ff6b6e;
+      --card-border-color: #e2e8f0;
+      --down-border-left-color: #e5484d;
+      --down-background-color: #fff1f1;
+      --degraded-border-left-color: #f59e0b;
+      --up-border-left-color: #00a86b;
+      --tag-up-background-color: #00a86b;
+      --tag-down-background-color: #e5484d;
+      --tag-degraded-background-color: #f59e0b;
+      --change-background-color: #fde68a;
+      --error-button-border-color: #1149a1;
+      --error-button-background-color: #1a5bb8;
+      --submit-button-border-color: #1149a1;
+      --submit-button-background-color: #1a5bb8;
+    }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, "SF Pro Text", Inter, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Segoe UI", sans-serif;
+      line-height: 1.55;
+      padding-bottom: 0;
+    }
+    #sapper { display: flex; flex-direction: column; min-height: 100vh; }
+    #sapper > main { flex: 1; width: 100%; }
+    h1, h2, h3 { color: #0f172a; font-weight: 700; letter-spacing: -0.01em; }
+    h1 { font-size: 2.25rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { opacity: 1; color: #475569; font-size: 1.1rem; }
+    header p { color: #475569; }
+    main a { color: #1a5bb8; }
+    main a:hover { color: #1149a1; }
+    main article a, main article h4 a { color: #0f172a; }
+
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      box-shadow: 0 1px 2px rgba(11, 16, 32, 0.08);
+      font-weight: 500;
+    }
+    nav a[href] { color: #475569; padding: 1.25rem 1rem; }
+    nav a[href]:hover { color: #1a5bb8; }
+    nav a[aria-current] { color: #0f172a; border-bottom-width: 3px; }
+    nav a[href].logo { color: #0f172a; font-weight: 700; font-size: 1.1rem; padding: 0.75rem 0; }
+    nav a[href].logo img { height: 2.25rem; border-radius: 8px; }
+
+    article {
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 1px 2px rgba(11, 16, 32, 0.08);
+      overflow: hidden;
+    }
+    article.up, article.down, article.degraded { border-left-width: 4px; }
+    article + article { margin-top: 0.75rem; }
+    article h4 { color: #0f172a; }
+    .tag { border-radius: 999px; font-weight: 600; padding: 0.3rem 0.7rem; }
+
+    /* Response-time graphs are generated in teal; shift them to the brand blue. */
+    article.graph { background-image: none !important; position: relative; }
+    article.graph::before {
+      content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 45%;
+      background: var(--background) center right / contain no-repeat;
+      filter: hue-rotate(45deg) saturate(1.1);
+      opacity: 0.75; pointer-events: none;
+    }
+
+    /* Time range selector above Live Status */
+    .r label { color: #475569; cursor: pointer; }
+    .r input:checked + label { color: #0f172a; border-bottom: 2px solid #ff6b6e; }
+
+    /* Visitors are never asked for a GitHub token or sent to GitHub issues. */
     main a[href^="https://github.com/haszahir82/scanlikely-status/issues/"],
-    main form,
+    main form:not(.r),
     main a[href*="personal-access-token"] { display: none !important; }
+
+    footer {
+      background: #0f172a; color: #cbd5e0; opacity: 1 !important;
+      margin-top: 3rem !important; padding: 2rem 1rem;
+    }
+    footer p { margin: 0; }
+    footer a { color: #ffffff; }
+
+    @media (max-width: 640px) {
+      nav { padding: 0 1rem; }
+      nav .container { flex-direction: column; align-items: flex-start; padding: 0; }
+      nav ul { justify-content: flex-start; flex-wrap: wrap; }
+      nav a[href] { padding: 0.5rem 1rem 0.75rem 0; }
+      nav a[href].logo { padding: 0.75rem 0 0.25rem; margin-right: 0; }
+      main.container { padding: 0 1rem; }
+      h1 { font-size: 1.75rem; }
+      article.graph::before { width: 35%; opacity: 0.35; }
+    }
 
 i18n:
   footer: "&copy; 2026 ScanLikely. All rights reserved. [Privacy Policy](https://scanlikely.com/privacy-policy) | [Terms of Service](https://scanlikely.com/terms)"
