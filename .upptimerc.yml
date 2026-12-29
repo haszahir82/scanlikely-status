@@ -17,7 +17,7 @@ status-website:
   favicon: https://scanlikely.com/favicon.ico
   name: ScanLikely Status
   introTitle: "ScanLikely service status"
-  introMessage: Our services are checked automatically every 5 minutes. The link checker status also covers the ScanLikely app, which uses it for every scan. If something is not working for you, [contact us](https://scanlikely.com/about-us).
+  introMessage: Our services are checked automatically every 5 minutes. The link checker status also covers the ScanLikely app, which uses it for every scan. If something is not working for you, [contact us](https://scanlikely.com/about-us#contact).
   theme: light
   navbar:
     - title: Status
@@ -25,7 +25,7 @@ status-website:
     - title: ScanLikely
       href: https://scanlikely.com/
     - title: Contact support
-      href: https://scanlikely.com/about-us
+      href: https://scanlikely.com/about-us#contact
   # Hide the GitHub subscribe link on incident pages and the access-token box on
   # the rate-limit page: visitors should never be asked for a GitHub token.
   css: >-
