@@ -1,0 +1,58 @@
+# Builds and publishes the custom status page (status-page/build.mjs) after
+# every Upptime check, replacing Upptime's generated website.
+#
+# Not an Upptime file: update-template.yml only rewrites its own eight
+# workflows, so this one is kept. Upptime's site.yml still pushes to the
+# gh-pages branch, which is unused once Pages is set to "GitHub Actions".
+name: Status Page
+
+on:
+  workflow_run:
+    workflows: ["Uptime CI", "Summary CI"]
+    types: [completed]
+  push:
+    branches: [master]
+    paths:
+      - "status-page/**"
+      - ".github/workflows/status-page.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: status-page
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: master
+          fetch-depth: 0 # the response-time chart reads check history from git log
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node status-page/build.mjs
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  # Publishes only once the repo variable STATUS_PAGE_LIVE is "true" (set it
+  # when Pages > Source is switched to GitHub Actions). Until then this
+  # workflow just proves the page builds, and the Upptime site stays live.
+  deploy:
+    needs: build
+    if: ${{ vars.STATUS_PAGE_LIVE == 'true' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v6
+      - id: deployment
+        uses: actions/deploy-pages@v5
